@@ -33,7 +33,7 @@ hosts load different formats and may invoke agents differently.
 | Workspace | Main SAGE instructions | Specialist agents | Delegation |
 | --- | --- | --- | --- |
 | VS Code | `AGENTS.md` plus `.github/agents/sage.agent.md` | `.github/agents/*.agent.md` | VS Code custom agents |
-| Claude Code | `CLAUDE.md` imports `AGENTS.md` | `.claude/agents/*.md` | Claude Code subagents |
+| Claude Code | `claude --agent sage` (user-scope install via `adapters/claude-code/install.sh`) or per-project `CLAUDE.md` importing `AGENTS.md` | `~/.claude/agents/sage-*.md` or `.claude/agents/*.md` | Claude Code subagents |
 | Codex | `AGENTS.md` | `.codex/agents/*.toml` | Codex custom subagents |
 | LM Studio | Paste `adapters/lm-studio/SYSTEM_PROMPT.md` as system instructions | Not available as SAGE subagents through the documented MCP host feature | Single agent can call configured MCP tools |
 
