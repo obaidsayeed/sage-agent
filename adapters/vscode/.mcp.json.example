@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "rea": {
+      "command": "npx",
+      "args": ["-y", "rea-agents@6.7.0", "mcp"]
+    },
+    "figcraft": {
+      "command": "/Users/obaidsayeed/.local/bin/figcraft-cli",
+      "args": [
+        "mcp",
+        "--automation-read-root",
+        "/Users/obaidsayeed/Projects/sage-agent/figcraft-input",
+        "--automation-write-root",
+        "/Users/obaidsayeed/Projects/sage-agent/figcraft-output"
+      ]
+    },
+    "genesis-recall": {
+      "command": "python3",
+      "args": ["/absolute/path/to/sage-agent/recall.py", "mcp"]
+    },
+    "reactiveResume": {
+      "type": "http",
+      "url": "http://127.0.0.1:39176/mcp",
+      "tools": ["list_resumes", "read_resume", "create_resume", "import_resume", "duplicate_resume", "apply_resume_patch", "download_resume_pdf"]
+    }
+  }
+}

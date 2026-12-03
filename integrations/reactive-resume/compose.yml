@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the private environment file}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - resume
+
+  reactive-resume:
+    image: amruthpillai/reactive-resume:v6.1.1
+    restart: unless-stopped
+    environment:
+      APP_URL: http://127.0.0.1:39176
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the private environment file}@postgres:5432/postgres
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in the private environment file}
+      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET:?Set ENCRYPTION_SECRET in the private environment file}
+      FONT_MIRROR_URL: http://127.0.0.1:39176/fonts
+      FLAG_DISABLE_SIGNUPS: ${FLAG_DISABLE_SIGNUPS:-false}
+    volumes:
+      - resume_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - resume
+
+  proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:39176:8080"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${HOME:?Set HOME}/.sage/reactive-resume/font-mirror:/opt/resume-fonts:ro
+    depends_on:
+      reactive-resume:
+        condition: service_healthy
+    networks:
+      - resume
+      - edge
+
+  font-mirror:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    network_mode: service:reactive-resume
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${HOME:?Set HOME}/.sage/reactive-resume/font-mirror:/opt/resume-fonts:ro
+    depends_on:
+      reactive-resume:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  resume_data:
+
+networks:
+  resume:
+    internal: true
+  edge:

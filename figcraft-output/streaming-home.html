@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <title>NETFLIX — Home</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #141414;
+      color: #fff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --red: #e50914;
+      --muted: #b3b3b3;
+    }
+
+    * { box-sizing: border-box; }
+    body { min-width: 320px; margin: 0; background: #141414; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .topbar {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 76px;
+      padding: 0 4.2%;
+      display: flex;
+      align-items: center;
+      gap: 38px;
+      background: linear-gradient(180deg, rgb(0 0 0 / 76%), transparent);
+    }
+    .wordmark { color: var(--red); font-size: 29px; font-weight: 900; letter-spacing: -1.7px; text-decoration: none; }
+    .nav { display: flex; align-items: center; gap: 20px; }
+    .nav a { color: #e5e5e5; font-size: 13px; text-decoration: none; }
+    .nav a:first-child { color: #fff; font-weight: 700; }
+    .top-actions { display: flex; align-items: center; gap: 20px; margin-left: auto; }
+    .icon-button { padding: 6px; border: 0; background: transparent; color: #fff; font-size: 21px; }
+    .search { width: 0; padding: 8px 0; border: 0; border-bottom: 1px solid transparent; outline: 0; background: transparent; color: #fff; opacity: 0; transition: width .2s ease, opacity .2s ease, padding .2s ease; }
+    .search.open { width: 190px; padding: 8px; border-color: #fff; opacity: 1; }
+    .profile { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 4px; background: linear-gradient(145deg, #f1a87b, #89486d 60%, #303e68); font-size: 17px; }
+    .hero {
+      min-height: 660px;
+      height: min(83vh, 850px);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 71% 42%, rgb(255 188 91 / 88%) 0, rgb(221 89 64 / 47%) 12%, transparent 36%),
+        radial-gradient(ellipse at 79% 59%, rgb(49 72 103 / 80%) 0, transparent 30%),
+        linear-gradient(105deg, #10121c 4%, #292239 36%, #533148 67%, #181721 100%);
+    }
+    .hero::before {
+      position: absolute;
+      content: "";
+      width: 56vw;
+      height: 56vw;
+      right: 5%;
+      bottom: -45%;
+      border: 1px solid rgb(255 255 255 / 22%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 44px rgb(255 255 255 / 3%), 0 0 0 100px rgb(255 255 255 / 2%);
+      transform: rotate(-18deg) scaleY(.52);
+    }
+    .hero-art {
+      position: absolute;
+      right: 16%;
+      bottom: 8%;
+      width: min(35vw, 470px);
+      height: 76%;
+      clip-path: polygon(48% 0, 61% 29%, 76% 40%, 100% 100%, 0 100%, 20% 43%, 40% 29%);
+      background: linear-gradient(180deg, rgb(32 27 41 / 8%), rgb(17 18 26 / 82%)), linear-gradient(120deg, #b1a1a0, #53536b 48%, #26303b);
+      filter: drop-shadow(0 0 48px rgb(255 177 102 / 15%));
+    }
+    .hero-art::before, .hero-art::after { position: absolute; content: ""; }
+    .hero-art::before {
+      left: 43%;
+      top: 12%;
+      width: 23%;
+      height: 29%;
+      border-radius: 47% 48% 28% 34%;
+      background: linear-gradient(90deg, #25212a, #d9b6a0 38%, #49373b 78%);
+      box-shadow: 0 35px 0 21px #292832, 0 90px 0 27px #222630;
+      transform: rotate(-8deg);
+    }
+    .hero-art::after {
+      left: 14%;
+      right: 7%;
+      bottom: 10%;
+      height: 34%;
+      background: linear-gradient(170deg, transparent 28%, rgb(232 157 100 / 35%) 29%, transparent 30% 48%, rgb(202 124 97 / 22%) 49%, transparent 50%);
+    }
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #141414 0%, rgb(20 20 20 / 79%) 28%, rgb(20 20 20 / 6%) 72%), linear-gradient(0deg, #141414 0%, transparent 37%);
+    }
+    .hero-copy { position: relative; z-index: 1; width: min(570px, 48%); margin: 54px 0 0 4.2%; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: #e6e6e6; font-size: 13px; font-weight: 700; letter-spacing: .2em; }
+    .eyebrow-mark { color: var(--red); font-size: 21px; letter-spacing: -4px; }
+    .hero h1 { margin: 0; font-size: clamp(46px, 7vw, 88px); font-weight: 900; letter-spacing: -.065em; line-height: .88; text-transform: uppercase; text-shadow: 0 2px 20px rgb(0 0 0 / 30%); }
+    .hero-meta { margin: 22px 0 12px; color: #dedede; font-size: 15px; }
+    .match { color: #46d369; font-weight: 700; }
+    .hero-description { max-width: 510px; margin: 0; color: #f1f1f1; font-size: 17px; line-height: 1.55; text-shadow: 0 1px 4px #111; }
+    .hero-buttons { display: flex; gap: 11px; margin-top: 23px; }
+    .hero-button { min-height: 45px; padding: 0 24px; display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 4px; background: #fff; color: #111; font-size: 16px; font-weight: 700; }
+    .hero-button.secondary { background: rgb(109 109 110 / 72%); color: #fff; }
+    .hero-button:hover { background: rgb(255 255 255 / 78%); }
+    .hero-button.secondary:hover { background: rgb(109 109 110 / 48%); }
+    .age-badge { position: absolute; z-index: 2; right: 0; bottom: 22%; min-width: 120px; padding: 10px 20px 10px 13px; border-left: 3px solid #dcdcdc; background: rgb(51 51 51 / 55%); color: #fff; font-size: 14px; }
+    .rows { position: relative; z-index: 2; margin-top: -116px; padding-bottom: 54px; }
+    .row { margin: 0 0 28px; }
+    .row-header { display: flex; align-items: center; gap: 8px; margin: 0 4.2% 12px; }
+    .row h2 { margin: 0; font-size: 20px; font-weight: 700; }
+    .row-link { color: #54b9c5; font-size: 12px; font-weight: 700; opacity: 0; transform: translateX(-5px); transition: .18s ease; }
+    .row:hover .row-link { opacity: 1; transform: translateX(0); }
+    .carousel-wrap { position: relative; }
+    .carousel { display: flex; gap: 8px; overflow-x: auto; padding: 5px 4.2% 14px; scrollbar-width: none; scroll-behavior: smooth; }
+    .carousel::-webkit-scrollbar { display: none; }
+    .poster {
+      --poster-a: #516b83;
+      --poster-b: #202b3c;
+      position: relative;
+      flex: 0 0 clamp(175px, 18vw, 258px);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 4px;
+      isolation: isolate;
+      background: linear-gradient(155deg, var(--poster-a), var(--poster-b));
+      transition: transform .22s ease, z-index .22s ease;
+      transform-origin: center;
+    }
+    .poster::before {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      inset: 0;
+      background:
+        radial-gradient(ellipse at var(--glow-x, 70%) var(--glow-y, 35%), var(--glow, rgb(255 196 118 / 75%)), transparent 29%),
+        linear-gradient(155deg, transparent 28%, rgb(0 0 0 / 50%) 100%);
+    }
+    .poster::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      right: 14%;
+      bottom: -17%;
+      width: 39%;
+      height: 78%;
+      border-radius: 48% 48% 0 0;
+      background: linear-gradient(100deg, rgb(12 16 23 / 42%), rgb(17 19 24 / 94%) 52%, rgb(5 8 12 / 76%));
+      box-shadow: 0 0 30px rgb(0 0 0 / 22%);
+      transform: rotate(var(--tilt, 5deg));
+    }
+    .poster:hover { z-index: 2; transform: scale(1.06); }
+    .poster-label { position: absolute; right: 12px; bottom: 11px; left: 12px; text-shadow: 0 2px 5px #000; }
+    .poster-kicker { color: rgb(255 255 255 / 82%); font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .poster-title { margin-top: 3px; font-size: clamp(16px, 1.7vw, 24px); font-weight: 900; letter-spacing: -.05em; line-height: .95; text-transform: uppercase; }
+    .poster:nth-child(3n) { --tilt: -7deg; }
+    .poster:nth-child(4n) { --glow: rgb(121 158 255 / 74%); --glow-x: 35%; --glow-y: 27%; }
+    .poster:nth-child(5n) { --glow: rgb(240 87 59 / 79%); --poster-a: #78494a; --poster-b: #171820; }
+    .poster[data-title="Glass Harbor"] { --poster-a: #499aab; --poster-b: #102739; --glow: rgb(149 241 232 / 78%); }
+    .poster[data-title="Night Signal"] { --poster-a: #583d79; --poster-b: #151421; --glow: rgb(249 171 122 / 72%); }
+    .poster[data-title="Wild Meridian"] { --poster-a: #ad7942; --poster-b: #253629; --glow: rgb(255 220 144 / 77%); }
+    .poster[data-title="The Quiet Earth"] { --poster-a: #607777; --poster-b: #1d282b; --glow: rgb(223 212 158 / 67%); }
+    .poster[data-title="Paper Kingdom"] { --poster-a: #9a4e4b; --poster-b: #30202b; --glow: rgb(255 189 137 / 72%); }
+    .poster[data-title="Deep Current"] { --poster-a: #267d8c; --poster-b: #10212e; --glow: rgb(96 217 222 / 72%); }
+    .poster[data-title="Red Horizon"] { --poster-a: #a75039; --poster-b: #2d1a24; --glow: rgb(255 157 88 / 78%); }
+    .poster[data-title="Second Nature"] { --poster-a: #4e795d; --poster-b: #1c302c; --glow: rgb(185 220 128 / 74%); }
+    .poster[data-title="Blue Hour"] { --poster-a: #47628e; --poster-b: #191d33; --glow: rgb(168 194 255 / 77%); }
+    .poster[data-title="Last Broadcast"] { --poster-a: #634a55; --poster-b: #191a25; --glow: rgb(246 123 89 / 74%); }
+    .poster[data-title="Golden State"] { --poster-a: #a58143; --poster-b: #46302d; --glow: rgb(255 221 139 / 84%); }
+    .poster[data-title="Starfall"] { --poster-a: #423e76; --poster-b: #131725; --glow: rgb(192 144 255 / 81%); }
+    .carousel-control {
+      position: absolute;
+      z-index: 3;
+      top: 5px;
+      bottom: 14px;
+      width: 4.2%;
+      min-width: 42px;
+      border: 0;
+      background: rgb(20 20 20 / 68%);
+      color: #fff;
+      font-size: 31px;
+      opacity: 0;
+      transition: opacity .18s ease;
+    }
+    .carousel-wrap:hover .carousel-control, .carousel-control:focus-visible { opacity: 1; }
+    .carousel-control.prev { left: 0; }
+    .carousel-control.next { right: 0; }
+    .no-results { display: none; margin: 40px 4.2%; color: #ddd; font-size: 18px; }
+    .modal {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgb(0 0 0 / 78%);
+    }
+    .modal.open { display: grid; }
+    .modal-card { width: min(520px, 100%); padding: 28px; border-radius: 8px; background: #242424; box-shadow: 0 15px 55px #000; }
+    .modal-card h2 { margin: 0 0 10px; font-size: 25px; }
+    .modal-card p { margin: 0; color: #ddd; line-height: 1.55; }
+    .modal-close { float: right; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #181818; color: #fff; font-size: 22px; }
+    .modal-action { margin-top: 22px; }
+    @media (min-width: 1500px) { .rows { margin-top: -142px; } }
+    @media (max-width: 800px) {
+      .topbar { height: 64px; gap: 24px; }
+      .nav { gap: 13px; }
+      .nav a { font-size: 12px; }
+      .hero { min-height: 600px; height: 76vh; }
+      .hero-copy { width: min(540px, 65%); }
+      .hero-art { right: 2%; width: 47vw; }
+      .rows { margin-top: -84px; }
+      .carousel-control { opacity: .8; }
+    }
+    @media (max-width: 560px) {
+      .topbar { height: 58px; padding: 0 5%; gap: 16px; }
+      .wordmark { font-size: 24px; }
+      .nav { gap: 13px; }
+      .nav a { display: none; }
+      .nav a:first-child { display: block; }
+      .top-actions { gap: 10px; }
+      .search.open { width: 125px; }
+      .hero { min-height: 560px; height: 74vh; align-items: end; padding-bottom: 125px; }
+      .hero-art { right: -17%; bottom: 14%; width: 78vw; height: 65%; opacity: .68; }
+      .hero-shade { background: linear-gradient(90deg, rgb(20 20 20 / 92%), rgb(20 20 20 / 36%)), linear-gradient(0deg, #141414 0%, transparent 72%); }
+      .hero-copy { width: 88%; margin: 0 0 0 5%; }
+      .hero h1 { font-size: clamp(44px, 13vw, 66px); }
+      .hero-description { font-size: 15px; }
+      .hero-meta { margin-top: 17px; font-size: 13px; }
+      .hero-button { min-height: 40px; padding: 0 17px; font-size: 14px; }
+      .age-badge { bottom: 22%; min-width: 78px; padding: 8px; font-size: 12px; }
+      .rows { margin-top: -92px; padding-bottom: 30px; }
+      .row { margin-bottom: 18px; }
+      .row-header { margin-right: 5%; margin-left: 5%; }
+      .row h2 { font-size: 17px; }
+      .carousel { gap: 7px; padding-right: 5%; padding-left: 5%; }
+      .poster { flex-basis: 44vw; }
+      .poster-title { font-size: 17px; }
+      .carousel-control { width: 38px; min-width: 38px; font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="Netflix home">NETFLIX</a>
+    <nav class="nav" aria-label="Browse">
+      <a href="#featured">Home</a><a href="#series">TV Shows</a><a href="#films">Movies</a><a href="#popular">New &amp; Popular</a><a href="#my-list">My List</a>
+    </nav>
+    <div class="top-actions">
+      <input class="search" type="search" aria-label="Search titles" placeholder="Titles, people, genres">
+      <button class="icon-button search-toggle" type="button" aria-label="Open search">⌕</button>
+      <button class="icon-button" type="button" aria-label="Notifications">♧</button>
+      <span class="profile" aria-label="Profile">✦</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="featured" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-mark">N</span> SERIES</div>
+        <h1 id="hero-title">The Last<br>Frontier</h1>
+        <p class="hero-meta"><span class="match">98% Match</span> &nbsp; 2026 &nbsp; <span>2 Seasons</span> &nbsp; <span>4K</span></p>
+        <p class="hero-description">At the edge of a changed world, one cartographer follows a signal into the unknown—and discovers a place no map can explain.</p>
+        <div class="hero-buttons">
+          <button class="hero-button play-button" type="button"><span aria-hidden="true">▶</span> Play</button>
+          <button class="hero-button secondary info-button" type="button"><span aria-hidden="true">ⓘ</span> More Info</button>
+        </div>
+      </div>
+      <div class="age-badge">ⓘ &nbsp; 16+</div>
+    </section>
+
+    <div class="rows">
+      <section class="row" id="popular" aria-label="Trending now">
+        <div class="row-header"><h2>Trending Now</h2><span class="row-link">Explore all ›</span></div>
+        <div class="carousel-wrap"><button class="carousel-control prev" aria-label="Scroll Trending Now left">‹</button><div class="carousel">
+          <article class="poster" data-title="Glass Harbor"><div class="poster-label"><div class="poster-kicker">A limited series</div><div class="poster-title">Glass Harbor</div></div></article>
+          <article class="poster" data-title="Night Signal"><div class="poster-label"><div class="poster-kicker">New episodes</div><div class="poster-title">Night Signal</div></div></article>
+          <article class="poster" data-title="Wild Meridian"><div class="poster-label"><div class="poster-kicker">An epic journey</div><div class="poster-title">Wild Meridian</div></div></article>
+          <article class="poster" data-title="The Quiet Earth"><div class="poster-label"><div class="poster-kicker">Critically acclaimed</div><div class="poster-title">The Quiet Earth</div></div></article>
+          <article class="poster" data-title="Paper Kingdom"><div class="poster-label"><div class="poster-kicker">Everyone's watching</div><div class="poster-title">Paper Kingdom</div></div></article>
+          <article class="poster" data-title="Deep Current"><div class="poster-label"><div class="poster-kicker">A Netflix series</div><div class="poster-title">Deep Current</div></div></article>
+        </div><button class="carousel-control next" aria-label="Scroll Trending Now right">›</button></div>
+      </section>
+
+      <section class="row" id="series" aria-label="Only on Netflix">
+        <div class="row-header"><h2>Only on Netflix</h2><span class="row-link">Explore all ›</span></div>
+        <div class="carousel-wrap"><button class="carousel-control prev" aria-label="Scroll Only on Netflix left">‹</button><div class="carousel">
+          <article class="poster" data-title="Red Horizon"><div class="poster-label"><div class="poster-kicker">A Netflix film</div><div class="poster-title">Red Horizon</div></div></article>
+          <article class="poster" data-title="Second Nature"><div class="poster-label"><div class="poster-kicker">Season 1</div><div class="poster-title">Second Nature</div></div></article>
+          <article class="poster" data-title="Blue Hour"><div class="poster-label"><div class="poster-kicker">The story continues</div><div class="poster-title">Blue Hour</div></div></article>
+          <article class="poster" data-title="Last Broadcast"><div class="poster-label"><div class="poster-kicker">A new mystery</div><div class="poster-title">Last Broadcast</div></div></article>
+          <article class="poster" data-title="Golden State"><div class="poster-label"><div class="poster-kicker">Award-winning</div><div class="poster-title">Golden State</div></div></article>
+          <article class="poster" data-title="Starfall"><div class="poster-label"><div class="poster-kicker">A Netflix series</div><div class="poster-title">Starfall</div></div></article>
+        </div><button class="carousel-control next" aria-label="Scroll Only on Netflix right">›</button></div>
+      </section>
+
+      <section class="row" id="films" aria-label="Because you watched The Last Frontier">
+        <div class="row-header"><h2>Because You Watched The Last Frontier</h2><span class="row-link">Explore all ›</span></div>
+        <div class="carousel-wrap"><button class="carousel-control prev" aria-label="Scroll recommendations left">‹</button><div class="carousel">
+          <article class="poster" data-title="Starfall"><div class="poster-label"><div class="poster-kicker">Into the unknown</div><div class="poster-title">Starfall</div></div></article>
+          <article class="poster" data-title="The Quiet Earth"><div class="poster-label"><div class="poster-kicker">A new world</div><div class="poster-title">The Quiet Earth</div></div></article>
+          <article class="poster" data-title="Deep Current"><div class="poster-label"><div class="poster-kicker">Every secret has a depth</div><div class="poster-title">Deep Current</div></div></article>
+          <article class="poster" data-title="Wild Meridian"><div class="poster-label"><div class="poster-kicker">The journey begins</div><div class="poster-title">Wild Meridian</div></div></article>
+          <article class="poster" data-title="Blue Hour"><div class="poster-label"><div class="poster-kicker">Find your way home</div><div class="poster-title">Blue Hour</div></div></article>
+        </div><button class="carousel-control next" aria-label="Scroll recommendations right">›</button></div>
+      </section>
+      <p class="no-results">No titles found. Try another search.</p>
+    </div>
+  </main>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card"><button class="modal-close" type="button" aria-label="Close">×</button><h2 id="modal-title">The Last Frontier</h2><p class="modal-copy"></p><button class="hero-button modal-action" type="button">▶ &nbsp; Play</button></div>
+  </div>
+  <script>
+    const search = document.querySelector(".search");
+    const noResults = document.querySelector(".no-results");
+    document.querySelector(".search-toggle").addEventListener("click", () => {
+      search.classList.toggle("open");
+      if (search.classList.contains("open")) search.focus();
+      else { search.value = ""; filterTitles(""); }
+    });
+    function filterTitles(value) {
+      const query = value.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll(".poster").forEach((poster) => {
+        const matches = poster.dataset.title.toLowerCase().includes(query);
+        poster.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      document.querySelectorAll(".row").forEach((row) => {
+        row.hidden = !row.querySelector(".poster:not([hidden])");
+      });
+      noResults.style.display = visible ? "none" : "block";
+    }
+    search.addEventListener("input", () => filterTitles(search.value));
+    document.querySelectorAll(".carousel-wrap").forEach((wrap) => {
+      const carousel = wrap.querySelector(".carousel");
+      wrap.querySelector(".prev").addEventListener("click", () => carousel.scrollBy({ left: -carousel.clientWidth * .8, behavior: "smooth" }));
+      wrap.querySelector(".next").addEventListener("click", () => carousel.scrollBy({ left: carousel.clientWidth * .8, behavior: "smooth" }));
+    });
+    const modal = document.querySelector(".modal");
+    const modalCopy = document.querySelector(".modal-copy");
+    function showDetails(title) {
+      document.querySelector("#modal-title").textContent = title;
+      modalCopy.textContent = title === "The Last Frontier"
+        ? "A cartographer follows a mysterious signal into uncharted territory in this original science-fiction adventure."
+        : `Discover ${title}, an original story in your personalized Netflix collection.`;
+      modal.classList.add("open");
+      document.querySelector(".modal-close").focus();
+    }
+    document.querySelector(".info-button").addEventListener("click", () => showDetails("The Last Frontier"));
+    document.querySelector(".play-button").addEventListener("click", () => showDetails("Now playing: The Last Frontier"));
+    document.querySelectorAll(".poster").forEach((poster) => poster.addEventListener("click", () => showDetails(poster.dataset.title)));
+    document.querySelector(".modal-close").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (event) => { if (event.target === modal) modal.classList.remove("open"); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") modal.classList.remove("open"); });
+  </script>
+</body>
+</html>
