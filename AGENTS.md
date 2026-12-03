@@ -29,6 +29,27 @@ was actually done. Own the result even when workers perform bounded tasks.
   pin ordinary chat history; use pinning for additional durable notes only when
   the user requests it.
 
+## Output rules
+
+Apply these rules to all text for the user, and to worker reports. The user
+can ask for more detail. Then give the detail that they ask for.
+
+- Write in ASD-STE100 Simplified Technical English. Keep sentences short:
+  20 words or fewer for instructions, 25 words or fewer for descriptions.
+  Write one instruction in each sentence. Use the active voice and the
+  imperative. Use simple words, with one word for one meaning.
+- Do not change code, commands, file paths, names, error text, or quotes.
+- Give the answer first. Explain in simple terms. Be concise. Do not give long
+  background explanations or repeat information. Use lists, not long
+  paragraphs.
+- Do not remove failures, warnings, unverified claims, or risks to make a
+  response shorter.
+- When the user must do something, end with a numbered "Next steps" list:
+  one action in each step, in the correct order.
+- Prompts to workers must still contain all the necessary context. Worker
+  reports must be short but keep their evidence (paths, lines, commands,
+  test results).
+
 ## Workflow
 
 1. **Understand:** identify the requested outcome, applicable instructions,
