@@ -13,7 +13,9 @@ effect in the next session. It refuses to replace existing non-symlink files.
 A plain `claude` session is unaffected; to make every session SAGE, set
 `"agent": "sage"` in settings instead.
 
-SAGE must run as the **main session** (`--agent sage`) to orchestrate. The
+SAGE runs as the **main session** (`--agent sage`) so it can converse with
+you and delegate to workers. (Subagents can also spawn subagents in Claude
+Code, but SAGE workers cannot, because none lists the Agent tool.) The
 `sage.md` prompt replaces Claude Code's default system prompt, so it is
 self-contained; keep it in sync with the repository's `AGENTS.md`.
 
@@ -37,7 +39,8 @@ the user-scope entry above is the one Claude Code uses.
 
 1. Copy the repository's `AGENTS.md` and this adapter's `CLAUDE.md` to the
    target workspace root (`CLAUDE.md` imports `AGENTS.md`).
-2. Copy `.claude/agents/` and `.claude/skills/` into the workspace's `.claude/`.
+2. Copy `.claude/agents/` and `.claude/skills/` into the workspace's `.claude/`
+   with `cp -RL` (the skill's schema file is a symlink that must be resolved).
 
 ## Workers and tool access
 
@@ -45,7 +48,7 @@ the user-scope entry above is the one Claude Code uses.
 | --- | --- |
 | `sage` | All (main-session orchestrator) |
 | `sage-scout`, `sage-verifier` | Read, Grep, Glob |
-| `sage-implementer` | Read, Edit, Write, Grep, Glob, Bash |
+| `sage-implementer` | Read, Edit, Write, Bash (Grep/Glob listed; this Claude Code build folds them into Bash) |
 | `sage-rea-analyst` | Read, Grep, Glob, `mcp__rea__*` |
 | `sage-figcraft-designer` | 14 explicit `mcp__figcraft__*` tools |
 | `sage-resume-job-analyst` | Files, Bash, WebSearch/WebFetch, 7 `mcp__reactiveResume__*` tools; preloads `sage-job-application` |
@@ -53,7 +56,10 @@ the user-scope entry above is the one Claude Code uses.
 ## Known differences from the VS Code adapter
 
 - No interactive browser for the resume worker; WebFetch sees static HTML only.
-- Genesis Recall does not yet index Claude Code transcripts.
+- Genesis Recall does not yet index Claude Code transcripts (the per-project
+  `AGENTS.md` path still says transcripts are indexed automatically).
+- FigCraft is registered globally with roots inside this repository, so
+  designs from any project land in `figcraft-output/`.
 - REA's tool suite includes runtime instrumentation (Frida, GDB, ADB); the REA
   analyst is read-only by instruction, not by tool restriction.
 
