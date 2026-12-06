@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+ xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+ xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+ xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+ xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
+ xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"
+ office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.text">
+ <office:font-face-decls>
+  <style:font-face style:name="Liberation Sans" svg:font-family="'Liberation Sans'"/>
+ </office:font-face-decls>
+ <office:styles>
+  <style:default-style style:family="paragraph">
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="11pt"/>
+  </style:default-style>
+  <style:style style:name="Standard" style:family="paragraph">
+   <style:paragraph-properties fo:margin-bottom="0.25cm" fo:line-height="115%"/>
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="11pt"/>
+  </style:style>
+  <style:style style:name="Heading_20_1" style:display-name="Heading 1" style:family="paragraph" style:parent-style-name="Standard" style:next-style-name="Standard" style:default-outline-level="1">
+   <style:paragraph-properties fo:margin-top="0cm" fo:margin-bottom="0.4cm"/>
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="20pt" fo:font-weight="bold" fo:color="#1f3864"/>
+  </style:style>
+  <style:style style:name="Table_20_Contents" style:display-name="Table Contents" style:family="paragraph" style:parent-style-name="Standard">
+   <style:paragraph-properties fo:margin-bottom="0cm"/>
+  </style:style>
+ </office:styles>
+ <office:automatic-styles>
+  <style:page-layout style:name="pm1">
+   <style:page-layout-properties fo:page-width="21.59cm" fo:page-height="27.94cm" fo:margin-top="2.54cm" fo:margin-bottom="2.54cm" fo:margin-left="2.54cm" fo:margin-right="2.54cm" fo:background-color="#ffffff"/>
+  </style:page-layout>
+  <style:style style:name="Meta" style:family="paragraph" style:parent-style-name="Standard">
+   <style:paragraph-properties fo:margin-bottom="0.05cm"/>
+  </style:style>
+  <style:style style:name="MetaLast" style:family="paragraph" style:parent-style-name="Standard">
+   <style:paragraph-properties fo:margin-bottom="0.5cm" fo:border-bottom="0.5pt solid #000000" fo:padding-bottom="0.2cm"/>
+  </style:style>
+  <style:style style:name="Th" style:family="paragraph" style:parent-style-name="Table_20_Contents">
+   <style:text-properties fo:font-weight="bold"/>
+  </style:style>
+  <style:style style:name="ThR" style:family="paragraph" style:parent-style-name="Table_20_Contents">
+   <style:paragraph-properties fo:text-align="end"/>
+   <style:text-properties fo:font-weight="bold"/>
+  </style:style>
+  <style:style style:name="TdR" style:family="paragraph" style:parent-style-name="Table_20_Contents">
+   <style:paragraph-properties fo:text-align="end"/>
+  </style:style>
+  <style:style style:name="Tbl" style:family="table">
+   <style:table-properties style:width="8cm" table:align="left" fo:margin-top="0.2cm" fo:margin-bottom="0.3cm"/>
+  </style:style>
+  <style:style style:name="Tbl.A" style:family="table-column">
+   <style:table-column-properties style:column-width="4.5cm"/>
+  </style:style>
+  <style:style style:name="Tbl.B" style:family="table-column">
+   <style:table-column-properties style:column-width="3.5cm"/>
+  </style:style>
+  <style:style style:name="CellH" style:family="table-cell">
+   <style:table-cell-properties fo:background-color="#dde4ee" fo:padding="0.1cm" fo:border="0.5pt solid #000000"/>
+  </style:style>
+  <style:style style:name="Cell" style:family="table-cell">
+   <style:table-cell-properties fo:padding="0.1cm" fo:border="0.5pt solid #000000"/>
+  </style:style>
+ </office:automatic-styles>
+ <office:master-styles>
+  <style:master-page style:name="Standard" style:page-layout-name="pm1"/>
+ </office:master-styles>
+ <office:body>
+  <office:text>
+   <text:h text:style-name="Heading_20_1" text:outline-level="1">Memo: Annual Sales Summary</text:h>
+   <text:p text:style-name="Meta">To: Sales Leadership</text:p>
+   <text:p text:style-name="Meta">From: Sales Operations</text:p>
+   <text:p text:style-name="MetaLast">Subject: Results for Q1 to Q4</text:p>
+   <text:p text:style-name="Standard">Total sales for the year were 2,180 across our four regions. Every quarter was higher than the one before it, from 485 in Q1 to 625 in Q4, an increase of 28.9%.</text:p>
+   <text:p text:style-name="Standard">East is the largest region with 820, or 37.6% of the 2,180 total. West is the smallest at 360. The average total for each region is 545. The table below gives the total for each region.</text:p>
+   <table:table table:name="RegionTotals" table:style-name="Tbl">
+    <table:table-column table:style-name="Tbl.A"/>
+    <table:table-column table:style-name="Tbl.B"/>
+    <table:table-header-rows>
+     <table:table-row>
+      <table:table-cell table:style-name="CellH" office:value-type="string"><text:p text:style-name="Th">Region</text:p></table:table-cell>
+      <table:table-cell table:style-name="CellH" office:value-type="string"><text:p text:style-name="ThR">Total sales</text:p></table:table-cell>
+     </table:table-row>
+    </table:table-header-rows>
+    <table:table-row>
+     <table:table-cell table:style-name="Cell" office:value-type="string"><text:p text:style-name="Table_20_Contents">North</text:p></table:table-cell>
+     <table:table-cell table:style-name="Cell" office:value-type="string"><text:p text:style-name="TdR">570</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell table:style-name="Cell" office:value-type="string"><text:p text:style-name="Table_20_Contents">South</text:p></table:table-cell>
+     <table:table-cell table:style-name="Cell" office:value-type="string"><text:p text:style-name="TdR">430</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell table:style-name="Cell" office:value-type="string"><text:p text:style-name="Table_20_Contents">East</text:p></table:table-cell>
+     <table:table-cell table:style-name="Cell" office:value-type="string"><text:p text:style-name="TdR">820</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell table:style-name="Cell" office:value-type="string"><text:p text:style-name="Table_20_Contents">West</text:p></table:table-cell>
+     <table:table-cell table:style-name="Cell" office:value-type="string"><text:p text:style-name="TdR">360</text:p></table:table-cell>
+    </table:table-row>
+   </table:table>
+  </office:text>
+ </office:body>
+</office:document>

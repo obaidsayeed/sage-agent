@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# sage-cm: call REA through code mode (@utcp/code-mode-cli). JSON goes to stdout;
+# diagnostics go to $SAGE_CM_HOME/sage-cm.log. Install: see adapters/claude-code/README.md.
+set -euo pipefail
+H="${SAGE_CM_HOME:-$HOME/.local/share/sage-codemode}"
+N24="${SAGE_CM_NODE_BIN:-/opt/homebrew/opt/node@24/bin}"
+[ -x "$H/node_modules/.bin/utcp" ] || { echo '{"error":"sage-cm is not installed: '"$H"'"}'; exit 1; }
+[ $# -ge 1 ] || { echo 'usage: sage-cm <search|info|list|run> [args]  (run reads a script from stdin or --file <path>)'; exit 2; }
+export PATH="$N24:$PATH"
+sub="$1"; shift
+exec "$H/node_modules/.bin/utcp" "$sub" --config "$H/.utcp_config.json" "$@" 2>>"$H/sage-cm.log"

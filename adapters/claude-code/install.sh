@@ -20,4 +20,12 @@ done
 for d in "$ADAPTER"/.claude/skills/*/; do
   d="${d%/}"; link "$d" "$CLAUDE_HOME/skills/$(basename "$d")"
 done
+# Remove dead links to agents or skills that were removed from this adapter.
+for l in "$CLAUDE_HOME"/agents/*.md "$CLAUDE_HOME"/skills/*; do
+  if [ -L "$l" ] && [ ! -e "$l" ]; then
+    case "$(readlink "$l")" in
+      "$ADAPTER"/*) rm "$l" && echo "removed dead link $l" ;;
+    esac
+  fi
+done
 echo "Done. Start SAGE with: claude --agent sage"

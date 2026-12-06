@@ -1,0 +1,9 @@
+# FilmCraft one-shot edit
+{"id":"file.newSequence","params":{"name":"Edit","width":1280,"height":720,"fps":25}}
+{"id":"file.import","params":{"paths":["{IN}/a.mp4","{IN}/b.mp4"]}}
+{"id":"timeline.place","params":{"items":[8,9],"track":"V1","seconds":0,"insert":false}}
+{"id":"sequence.applyVideoTransition","params":{"clip":11,"effect":"cross_dissolve","frames":25,"edge":"out","align":"center"}}
+{"id":"sequence.applyAudioTransition","params":{"clip":12,"effect":"constant_power","frames":25,"edge":"out","align":"center"}}
+{"id":"graphics.newText","params":{"text":"RUN SCRIPT TITLE","position":[340,160],"size":96,"seconds":3,"track":1,"time":0}}
+{"id":"graphics.set","params":{"clip":19,"layer":0,"props":{"fill_color":"#ffcc00","stroke":true,"stroke_width":6}}}
+{"id":"file.exportMedia","params":{"path":"{OUT}/edit_fc_run.mp4","format":"h264","wait":true}}

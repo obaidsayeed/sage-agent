@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+ xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+ xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+ xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+ xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
+ xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"
+ xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0"
+ office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.presentation">
+ <office:font-face-decls>
+  <style:font-face style:name="Liberation Sans" svg:font-family="'Liberation Sans'"/>
+ </office:font-face-decls>
+ <office:styles>
+  <style:style style:name="dp-bg" style:family="drawing-page">
+   <style:drawing-page-properties draw:fill="solid" draw:fill-color="#ffffff"/>
+  </style:style>
+ </office:styles>
+ <office:automatic-styles>
+  <style:page-layout style:name="PM1">
+   <style:page-layout-properties fo:margin-top="0cm" fo:margin-bottom="0cm" fo:margin-left="0cm" fo:margin-right="0cm" fo:page-width="28cm" fo:page-height="15.75cm" style:print-orientation="landscape"/>
+  </style:page-layout>
+  <style:style style:name="dp1" style:family="drawing-page">
+   <style:drawing-page-properties draw:fill="solid" draw:fill-color="#ffffff" presentation:background-visible="true" presentation:background-objects-visible="true"/>
+  </style:style>
+  <style:style style:name="gr-title" style:family="presentation">
+   <style:graphic-properties draw:stroke="none" draw:fill="none" draw:textarea-vertical-align="middle"/>
+   <style:paragraph-properties fo:text-align="center"/>
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="48pt" fo:font-weight="bold" fo:color="#1f3864"/>
+  </style:style>
+  <style:style style:name="gr-sub" style:family="presentation">
+   <style:graphic-properties draw:stroke="none" draw:fill="none" draw:textarea-vertical-align="top"/>
+   <style:paragraph-properties fo:text-align="center"/>
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="24pt" fo:color="#404040"/>
+  </style:style>
+  <style:style style:name="gr-h2" style:family="presentation">
+   <style:graphic-properties draw:stroke="none" draw:fill="none" draw:textarea-vertical-align="middle"/>
+   <style:paragraph-properties fo:text-align="start"/>
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="36pt" fo:font-weight="bold" fo:color="#1f3864"/>
+  </style:style>
+  <style:style style:name="gr-body" style:family="presentation">
+   <style:graphic-properties draw:stroke="none" draw:fill="none" draw:textarea-vertical-align="top"/>
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="24pt" fo:color="#000000"/>
+  </style:style>
+  <style:style style:name="P-bul" style:family="paragraph">
+   <style:paragraph-properties fo:margin-left="0.9cm" fo:text-indent="-0.9cm" fo:margin-bottom="0.4cm"/>
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="24pt"/>
+  </style:style>
+  <style:style style:name="P-title" style:family="paragraph">
+   <style:paragraph-properties fo:text-align="center"/>
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="48pt" fo:font-weight="bold" fo:color="#1f3864"/>
+  </style:style>
+  <style:style style:name="P-sub" style:family="paragraph">
+   <style:paragraph-properties fo:text-align="center"/>
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="24pt" fo:color="#404040"/>
+  </style:style>
+  <style:style style:name="P-h2" style:family="paragraph">
+   <style:paragraph-properties fo:text-align="start"/>
+   <style:text-properties style:font-name="Liberation Sans" fo:font-size="36pt" fo:font-weight="bold" fo:color="#1f3864"/>
+  </style:style>
+  <text:list-style style:name="L1">
+   <text:list-level-style-bullet text:level="1" text:bullet-char="•" text:bullet-relative-size="100%">
+    <style:list-level-properties text:space-before="0cm" text:min-label-width="0.9cm"/>
+    <style:text-properties style:font-name="Liberation Sans" fo:font-size="24pt" fo:color="#1f3864"/>
+   </text:list-level-style-bullet>
+  </text:list-style>
+ </office:automatic-styles>
+ <office:master-styles>
+  <style:master-page style:name="Default" style:page-layout-name="PM1" draw:style-name="dp-bg"/>
+ </office:master-styles>
+ <office:body>
+  <office:presentation>
+   <draw:page draw:name="Title" draw:style-name="dp1" draw:master-page-name="Default">
+    <draw:frame presentation:style-name="gr-title" presentation:class="title" svg:x="2cm" svg:y="4.2cm" svg:width="24cm" svg:height="3.4cm">
+     <draw:text-box><text:p text:style-name="P-title">Sales Review</text:p></draw:text-box>
+    </draw:frame>
+    <draw:frame presentation:style-name="gr-sub" presentation:class="subtitle" svg:x="2cm" svg:y="8.2cm" svg:width="24cm" svg:height="2.4cm">
+     <draw:text-box><text:p text:style-name="P-sub">Quarterly results by region, Q1 to Q4</text:p></draw:text-box>
+    </draw:frame>
+   </draw:page>
+   <draw:page draw:name="Summary" draw:style-name="dp1" draw:master-page-name="Default">
+    <draw:frame presentation:style-name="gr-h2" presentation:class="title" svg:x="1.5cm" svg:y="0.8cm" svg:width="25cm" svg:height="2.6cm">
+     <draw:text-box><text:p text:style-name="P-h2">Key Numbers</text:p></draw:text-box>
+    </draw:frame>
+    <draw:frame presentation:style-name="gr-body" presentation:class="outline" svg:x="1.5cm" svg:y="4cm" svg:width="25cm" svg:height="10.5cm">
+     <draw:text-box>
+      <text:list text:style-name="L1">
+       <text:list-item><text:p text:style-name="P-bul">Total sales: 2,180 across 4 regions (average 545 per region)</text:p></text:list-item>
+       <text:list-item><text:p text:style-name="P-bul">East leads with 820 (37.6% of total); West is lowest at 360</text:p></text:list-item>
+       <text:list-item><text:p text:style-name="P-bul">Sales grew every quarter: Q1 485 to Q4 625 (+28.9%)</text:p></text:list-item>
+      </text:list>
+     </draw:text-box>
+    </draw:frame>
+   </draw:page>
+  </office:presentation>
+ </office:body>
+</office:document>

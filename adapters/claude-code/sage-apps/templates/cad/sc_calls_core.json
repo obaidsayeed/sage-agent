@@ -1,0 +1,27 @@
+[
+ {"name":"batch","arguments":{"commands":[
+  {"command":"sketch.create","params":{"plane":"XY","name":"PlateSketch"}},
+  {"command":"sketch.draw.dimensioned","params":{"command":"sketch.rectangle.center","params":{"center":[0,0],"corner":[30,20]},"dimensions":{"width":"60","height":"40"}}},
+  {"command":"sketch.finish","params":{}},
+  {"command":"solid.extrude","params":{"distance":"10","name":"Plate"}},
+  {"command":"solid.fillet","params":{"edges":[[30,20,5],[-30,20,5],[30,-20,5],[-30,-20,5]],"radius":3,"name":"Corners"}},
+  {"command":"solid.hole","params":{"position":[24,14,10],"diameter":5,"name":"Hole1"}},
+  {"command":"solid.hole","params":{"position":[-24,14,10],"diameter":5,"name":"Hole2"}},
+  {"command":"solid.hole","params":{"position":[24,-14,10],"diameter":5,"name":"Hole3"}},
+  {"command":"solid.hole","params":{"position":[-24,-14,10],"diameter":5,"name":"Hole4"}},
+  {"command":"sketch.create","params":{"plane":"XY","offset":"10","name":"PocketSketch"}},
+  {"command":"sketch.draw.dimensioned","params":{"command":"sketch.rectangle.center","params":{"center":[0,0],"corner":[10,5]},"dimensions":{"width":"20","height":"10"}}},
+  {"command":"sketch.finish","params":{}},
+  {"command":"solid.extrude","params":{"distance":"3","operation":"cut","direction":"negative","name":"Pocket"}},
+  {"command":"export","params":{"path":"{OUT}/sc2/plate_sc.step","format":"step"}},
+  {"command":"export","params":{"path":"{OUT}/sc2/plate_sc.stl","format":"stl"}},
+  {"command":"save","params":{"path":"{OUT}/sc2/plate_sc.sc"}}
+ ],"verbose":false,"expect":{"volume_mm3":22537.345,"tol":0.0005,"bodies":1,"bbox":{"min":[-30,-20,0],"max":[30,20,10]}}}},
+ {"name":"measure","arguments":{"summary":true}},
+ {"name":"batch","arguments":{"commands":[{"command":"open","params":{"path":"{OUT}side/plate_outside.step"}}]}},
+ {"name":"batch","arguments":{"commands":[{"command":"export","params":{"path":"{OUT}side/x.step"}}]}},
+ {"name":"call_command","arguments":{"id":"file.export_step","params":{"path":"{OUT}side/y.step"}}},
+ {"name":"batch","arguments":{"commands":[{"command":"open","params":{"path":"{OUT}/sc2/plate_sc.step"}}]}},
+ {"name":"measure","arguments":{"summary":true}},
+ {"name":"find_commands","arguments":{"query":"screenshot image of the model view"}}
+]

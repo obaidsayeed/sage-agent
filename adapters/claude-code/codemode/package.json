@@ -1,0 +1,12 @@
+{
+  "name": "sage-codemode",
+  "private": true,
+  "description": "Pinned code-mode CLI and REA for the sage-cm wrapper",
+  "dependencies": {
+    "@utcp/code-mode-cli": "0.1.1",
+    "rea-agents": "6.7.0"
+  },
+  "allowScripts": {
+    "frida@17.23.2": true
+  }
+}

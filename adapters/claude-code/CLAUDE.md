@@ -8,5 +8,6 @@ review their results before reporting completion.
 Do not assume REA or FigCraft MCP tools are installed. Use them only when
 configured and available, and respect their target and file-access boundaries.
 
-In Claude Code, Genesis Recall does not index this host's transcripts; do not
-tell the user the conversation is indexed automatically.
+Genesis Recall indexes Claude Code sessions from `~/.claude/projects` and
+keeps one checkpoint for each session. Use `recall_checkpoint` to see where
+earlier work stopped.

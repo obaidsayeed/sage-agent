@@ -1,0 +1,3 @@
+{"id":"sequence.open","params":{"item":7}}
+{"id":"graphics.newText","params":{"text":"SAGE VIDEO TEST","position":[340,160],"size":96,"seconds":3,"track":1,"time":0}}
+{"id":"graphics.newText","params":{"text":"Clip B","position":[80,640],"size":56,"seconds":2,"track":2,"time":1270080000000}}

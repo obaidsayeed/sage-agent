@@ -1,0 +1,2 @@
+{"id":"sequence.open","params":{"item":7}}
+{"id":"file.exportMedia","params":{"path":"{OUT}/filmcraft_final.mp4","format":"h264","loudnessLufs":-16,"wait":true}}

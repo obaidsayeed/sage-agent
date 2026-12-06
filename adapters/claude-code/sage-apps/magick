@@ -1,0 +1,7 @@
+#!/bin/sh
+# Wrapper for the portable ImageMagick 7.1.2-36 build: it does not find its
+# own etc/ config or a fontconfig file when it is called through a symlink.
+R="$HOME/.local/share/sage-apps/imagemagick-7.1.2-36/ImageMagick-7.1.2-36-portable-Q16-HDRI-macos-arm64"
+export MAGICK_CONFIGURE_PATH="$R/etc/ImageMagick-7"
+export FONTCONFIG_FILE="$HOME/.local/share/sage-apps/imagemagick-7.1.2-36/fonts.conf"
+exec "$R/bin/magick" "$@"

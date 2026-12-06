@@ -1,0 +1,13 @@
+[
+ {"name":"doc_new","arguments":{"width":1200,"height":800,"name":"sage-test"}},
+ {"name":"command_run","arguments":{"id":"gradient.fill.create","params":{"from":[0,0],"to":[1200,800],"style":"linear","stops":[[0,"#0a1a5c"],[1,"#ff8c1a"]]}}},
+ {"name":"command_run","arguments":{"id":"shape.create","params":{"kind":"ellipse","rect":[100,150,400,400],"fill":"#22cc66","name":"Green Circle"}}},
+ {"name":"command_run","arguments":{"id":"layer.rasterize.layer","params":{}}},
+ {"name":"command_run","arguments":{"id":"filter.blur.gaussianBlur","params":{"radius":12}}},
+ {"name":"command_run","arguments":{"id":"type.create","params":{"x":560,"y":430,"text":"SAGE TEST","font":"Helvetica","size":96,"color":"#ffffff","name":"Title"}}},
+ {"name":"command_run","arguments":{"id":"layer.newAdjustmentLayer.brightnessContrast","params":{"brightness":20,"contrast":30,"name":"BC"}}},
+ {"name":"doc_inspect","arguments":{}},
+ {"name":"doc_export","arguments":{"path":"task.png"}},
+ {"name":"doc_save","arguments":{"path":"task.psd","maximizeCompatibility":true}},
+ {"name":"render_preview","arguments":{"max_side":1200}}
+]

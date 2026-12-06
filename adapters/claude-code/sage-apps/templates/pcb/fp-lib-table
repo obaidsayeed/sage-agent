@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Resistor_SMD")(type "KiCad")(uri "${HOME}/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Resistor_SMD.pretty")(options "")(descr ""))
+  (lib (name "LED_SMD")(type "KiCad")(uri "${HOME}/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/LED_SMD.pretty")(options "")(descr ""))
+)

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mlt LC_NUMERIC="C" producer="main">
+  <profile width="1280" height="720" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="16" display_aspect_den="9" frame_rate_num="25" frame_rate_den="1" colorspace="709"/>
+  <producer id="a" in="0" out="149"><property name="resource">{OUT}/in/a.mp4</property></producer>
+  <producer id="b" in="0" out="149"><property name="resource">{OUT}/in/b.mp4</property></producer>
+  <producer id="title" in="0" out="74">
+    <property name="mlt_service">qtext</property>
+    <property name="text">SAGE VIDEO TEST</property>
+    <property name="family">Arial</property>
+    <property name="size">80</property>
+    <property name="weight">700</property>
+    <property name="fgcolour">#ffffffff</property>
+    <property name="bgcolour">#00000000</property>
+    <property name="olcolour">#ff000000</property>
+    <property name="outline">3</property>
+  </producer>
+  <producer id="lower" in="0" out="49">
+    <property name="mlt_service">qtext</property>
+    <property name="text">Clip B</property>
+    <property name="family">Arial</property>
+    <property name="size">48</property>
+    <property name="weight">700</property>
+    <property name="fgcolour">#ffffffff</property>
+    <property name="bgcolour">#b0000000</property>
+    <property name="olcolour">#ff000000</property>
+    <property name="outline">0</property>
+    <property name="pad">12</property>
+  </producer>
+  <playlist id="v1"><entry producer="a" in="0" out="149"/></playlist>
+  <playlist id="v2"><blank length="125"/><entry producer="b" in="0" out="149"/></playlist>
+  <playlist id="v3"><entry producer="title" in="0" out="74"/></playlist>
+  <playlist id="v4"><blank length="125"/><entry producer="lower" in="0" out="49"/></playlist>
+  <tractor id="main" in="0" out="274">
+    <track producer="v1"/>
+    <track producer="v2"/>
+    <track producer="v3"/>
+    <track producer="v4"/>
+    <transition in="125" out="149"><property name="mlt_service">luma</property><property name="a_track">0</property><property name="b_track">1</property></transition>
+    <transition in="125" out="149"><property name="mlt_service">mix</property><property name="a_track">0</property><property name="b_track">1</property><property name="start">0</property><property name="end">1</property></transition>
+    <transition in="150" out="274"><property name="mlt_service">composite</property><property name="a_track">0</property><property name="b_track">1</property></transition>
+    <transition in="150" out="274"><property name="mlt_service">mix</property><property name="a_track">0</property><property name="b_track">1</property><property name="start">1</property><property name="end">1</property></transition>
+    <transition in="0" out="74"><property name="mlt_service">qtblend</property><property name="a_track">0</property><property name="b_track">2</property><property name="rect">140 50 1000 150 1</property></transition>
+    <transition in="125" out="174"><property name="mlt_service">qtblend</property><property name="a_track">0</property><property name="b_track">3</property><property name="rect">60 580 400 90 1</property></transition>
+    <filter id="loud"><property name="mlt_service">loudness</property><property name="program">-16</property><property name="results">L: -21.999129&#9;R: 0.503305&#9;P 0.091304</property></filter>
+  </tractor>
+</mlt>

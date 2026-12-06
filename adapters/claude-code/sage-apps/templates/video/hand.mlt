@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mlt LC_NUMERIC="C" producer="main">
+  <profile width="1280" height="720" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="16" display_aspect_den="9" frame_rate_num="25" frame_rate_den="1" colorspace="709"/>
+  <producer id="a" in="0" out="99"><property name="resource">{IN}/a.mp4</property></producer>
+  <producer id="b" in="0" out="99"><property name="resource">{IN}/b.mp4</property></producer>
+  <producer id="title" in="0" out="74">
+    <property name="mlt_service">qtext</property>
+    <property name="text">HAND XML TITLE</property>
+    <property name="family">Helvetica</property>
+    <property name="size">80</property>
+    <property name="weight">700</property>
+    <property name="fgcolour">#ffffffff</property>
+    <property name="bgcolour">#00000000</property>
+    <property name="olcolour">#ff000000</property>
+    <property name="outline">3</property>
+  </producer>
+  <playlist id="v1"><entry producer="a" in="0" out="99"/></playlist>
+  <playlist id="v2"><blank length="75"/><entry producer="b" in="0" out="99"/></playlist>
+  <playlist id="v3"><entry producer="title" in="0" out="74"/></playlist>
+  <tractor id="main" in="0" out="174">
+    <track producer="v1"/>
+    <track producer="v2"/>
+    <track producer="v3"/>
+    <transition in="75" out="99"><property name="mlt_service">luma</property><property name="a_track">0</property><property name="b_track">1</property></transition>
+    <transition in="75" out="99"><property name="mlt_service">mix</property><property name="a_track">0</property><property name="b_track">1</property><property name="start">0</property><property name="end">1</property></transition>
+    <transition in="100" out="174"><property name="mlt_service">composite</property><property name="a_track">0</property><property name="b_track">1</property></transition>
+    <transition in="100" out="174"><property name="mlt_service">mix</property><property name="a_track">0</property><property name="b_track">1</property><property name="start">1</property><property name="end">1</property></transition>
+    <transition in="0" out="74"><property name="mlt_service">qtblend</property><property name="a_track">0</property><property name="b_track">2</property><property name="rect">0 40 1280 160 1</property></transition>
+  </tractor>
+</mlt>

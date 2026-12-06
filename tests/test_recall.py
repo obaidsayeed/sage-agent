@@ -1,5 +1,6 @@
 import json
 import io
+import os
 import plistlib
 import subprocess
 import sys
@@ -16,6 +17,10 @@ class RecallTests(unittest.TestCase):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.root = Path(self.temp_dir.name)
         self.store = recall.MemoryStore(self.root / "recall.db")
+        # Keep the real ~/.claude/projects transcripts out of test databases.
+        claude_roots = patch("recall.claude_project_roots", return_value=[])
+        claude_roots.start()
+        self.addCleanup(claude_roots.stop)
 
     def tearDown(self):
         self.store.close()
@@ -451,6 +456,143 @@ class RecallTests(unittest.TestCase):
         self.assertEqual(exit_code, 0)
         self.assertEqual(json.loads(output.getvalue())[0]["source"], "copilot")
         self.assertIn("Fresh ingest:", errors.getvalue())
+
+    def _write_claude_session(self, project_dir, session_id="s1", final="Next steps: run the tests."):
+        project_dir.mkdir(parents=True, exist_ok=True)
+        common = {"sessionId": session_id, "cwd": "/work/demo-app", "gitBranch": "main", "isSidechain": False}
+        events = [
+            {"type": "ai-title", "aiTitle": "Add login form", "sessionId": session_id},
+            {**common, "type": "user", "uuid": "u1", "timestamp": "2026-12-01T10:00:00Z",
+             "message": {"role": "user", "content": "Add a login form to demo-app."}},
+            {**common, "type": "assistant", "uuid": "a1", "timestamp": "2026-12-01T10:00:05Z",
+             "message": {"role": "assistant", "content": [
+                 {"type": "thinking", "thinking": "SECRET THINKING"},
+                 {"type": "text", "text": "I will inspect the app first."},
+                 {"type": "tool_use", "name": "Edit", "input": {"file_path": "/work/demo-app/login.py"}},
+                 {"type": "tool_use", "name": "Bash", "input": {"command": "pytest", "description": "Run login tests"}},
+             ]}},
+            {**common, "type": "user", "uuid": "r1", "timestamp": "2026-12-01T10:00:06Z",
+             "message": {"role": "user", "content": [
+                 {"type": "tool_result", "tool_use_id": "t1", "content": "TOOL OUTPUT"}]}},
+            {**common, "type": "user", "uuid": "m1", "isMeta": True, "timestamp": "2026-12-01T10:00:07Z",
+             "message": {"role": "user", "content": "<local-command-caveat>META</local-command-caveat>"}},
+            {**common, "type": "user", "uuid": "c1", "timestamp": "2026-12-01T10:00:08Z",
+             "message": {"role": "user", "content": "<command-name>/clear</command-name>"}},
+            {**common, "type": "user", "uuid": "x1", "isSidechain": True, "timestamp": "2026-12-01T10:00:09Z",
+             "message": {"role": "user", "content": "SIDECHAIN PROMPT"}},
+            {**common, "type": "assistant", "uuid": "a2", "timestamp": "2026-12-01T10:01:00Z",
+             "message": {"role": "assistant", "content": [
+                 {"type": "tool_use", "name": "Write", "input": {"file_path": "/work/demo-app/test_login.py"}},
+                 {"type": "text", "text": "Done. Token url?token=eyJhbGciOiJIUzI1.eyJzdWIiOiIxMjM0.abcdefghijk"},
+             ]}},
+            {**common, "cwd": "/home/me", "type": "user", "uuid": "u2", "timestamp": "2026-12-01T11:00:00Z",
+             "message": {"role": "user", "content": [{"type": "text", "text": "Now add password reset."}]}},
+            {**common, "type": "assistant", "uuid": "a3", "timestamp": "2026-12-01T11:05:00Z",
+             "message": {"role": "assistant", "content": [{"type": "text", "text": final}]}},
+            "not an object",
+        ]
+        path = project_dir / f"{session_id}.jsonl"
+        path.write_text("\n".join(json.dumps(event) for event in events) + "\n{broken", encoding="utf-8")
+        return path
+
+    def test_claude_session_is_indexed_as_turns_and_one_checkpoint(self):
+        path = self._write_claude_session(self.root / "projects" / "-work-demo-app")
+
+        records = recall.parse_claude_session(path)
+
+        turns = [record for record in records if record.source_type == "claude-code"]
+        checkpoints = [record for record in records if record.source_type == "checkpoint"]
+        self.assertEqual([turn.title for turn in turns], ["Add a login form to demo-app.", "Now add password reset."])
+        self.assertEqual(len(checkpoints), 1)
+        everything = "\n".join(record.body for record in records)
+        for excluded in ("SECRET THINKING", "TOOL OUTPUT", "META", "/clear", "SIDECHAIN", "eyJhbGci"):
+            self.assertNotIn(excluded, everything)
+        self.assertIn("token=[REDACTED]", turns[0].body)
+        self.assertTrue(turns[0].body.index("Assistant: Done.") < turns[0].body.index("Earlier assistant text"))
+        self.assertEqual(turns[0].workspace, "demo-app")
+        checkpoint = checkpoints[0]
+        self.assertEqual(checkpoint.title, "Checkpoint: Add login form")
+        self.assertEqual(checkpoint.source_key, "s1")
+        self.assertEqual(checkpoint.occurred_at, "2026-12-01T11:05:00+00:00")
+        self.assertIn("Git branch: main", checkpoint.body)
+        self.assertIn("Last request:\nNow add password reset.", checkpoint.body)
+        self.assertIn("Last assistant report:\nNext steps: run the tests.", checkpoint.body)
+        self.assertIn("- /work/demo-app/login.py\n- /work/demo-app/test_login.py", checkpoint.body)
+        self.assertIn("First request:\nAdd a login form to demo-app.", checkpoint.body)
+        self.assertIn("Recent shell actions (Bash descriptions):\n- Run login tests", checkpoint.body)
+        self.assertNotIn("pytest", checkpoint.body)
+        self.assertIn("Workspace: /work/demo-app", checkpoint.body)
+        self.assertEqual(checkpoint.workspace, "demo-app")
+
+    def test_claude_checkpoint_always_reports_missing_file_list(self):
+        path = self.root / "s2.jsonl"
+        path.write_text(
+            json.dumps({"type": "user", "uuid": "u", "cwd": "/w/x", "message": {"role": "user", "content": "hi"}}),
+            encoding="utf-8",
+        )
+        checkpoint = recall.parse_claude_session(path)[-1]
+        self.assertIn("edits made with shell commands are not listed):\n- none recorded", checkpoint.body)
+
+    def test_claude_ingest_skips_temp_projects_and_subagents_and_replaces_checkpoint(self):
+        projects = self.root / "projects"
+        path = self._write_claude_session(projects / "-work-demo-app")
+        self._write_claude_session(projects / "-private-tmp-scratch", session_id="tmp")
+        self._write_claude_session(projects / "-work-demo-app" / "s1" / "subagents", session_id="agent-1")
+        sources = dict(transcript_dirs=[], episodic_dirs=[], session_state_dirs=[], claude_project_dirs=[projects])
+
+        first = recall.ingest_sources(self.store, **sources)
+        self._write_claude_session(projects / "-work-demo-app", final="Stopped before the reset email step.")
+        os_stat = path.stat()
+        os.utime(path, ns=(os_stat.st_atime_ns, os_stat.st_mtime_ns + 1_000_000))
+        second = recall.ingest_sources(self.store, **sources)
+
+        self.assertEqual(first["files_seen"], 1)
+        self.assertEqual(first["records_added"], 3)
+        self.assertEqual(second["files_changed"], 1)
+        self.assertEqual(self.store.status()["by_source"], {"checkpoint": 1, "claude-code": 2})
+        checkpoint = self.store.checkpoints()[0]
+        self.assertIn("Stopped before the reset email step.", checkpoint["text"])
+
+    def test_checkpoints_are_newest_first_and_filter_by_workspace(self):
+        projects = self.root / "projects"
+        older = self._write_claude_session(projects / "-work-demo-app", session_id="older")
+        newer = self._write_claude_session(projects / "-work-demo-app", session_id="newer")
+        newer.write_text(newer.read_text(encoding="utf-8").replace("2026-12-01T11:05", "2026-12-02T09:00"), encoding="utf-8")
+        other = projects / "-work-other"
+        other.mkdir()
+        (other / "x.jsonl").write_text(
+            older.read_text(encoding="utf-8").replace("/work/demo-app", "/work/other").replace("2026-12-01T11:05", "2026-12-03T09:00"),
+            encoding="utf-8",
+        )
+        recall.ingest_sources(
+            self.store, transcript_dirs=[], episodic_dirs=[], session_state_dirs=[], claude_project_dirs=[projects]
+        )
+
+        self.assertEqual([item["session"] for item in self.store.checkpoints(limit=3)], ["x", "newer", "older"])
+        self.assertEqual(
+            [item["session"] for item in self.store.checkpoints("/somewhere/Demo-App", limit=5)], ["newer", "older"]
+        )
+        with self.assertRaises(recall.RecallError):
+            self.store.checkpoints(limit=11)
+        with patch("recall.claude_project_roots", return_value=[projects]):
+            result = recall._mcp_tool_call(self.store, "recall_checkpoint", {"workspace": "other", "limit": 1})
+        self.assertEqual(result["checkpoints"][0]["session"], "x")
+        self.assertIsNotNone(result["fresh_ingest"])
+        self.assertNotIn("note", result)
+        fallback = recall._mcp_tool_call(
+            self.store, "recall_checkpoint", {"workspace": "missing", "limit": 2, "fresh": False}
+        )
+        self.assertEqual([item["session"] for item in fallback["checkpoints"]], ["x", "newer"])
+        self.assertIn("No checkpoint matched workspace 'missing'", fallback["note"])
+        self.assertIn("recall_checkpoint", {tool["name"] for tool in recall._tool_definitions()})
+
+    def test_signed_url_tokens_and_jwts_are_redacted(self):
+        text = recall._redact(
+            "GET http://127.0.0.1:1/pdf?token=eyJ2IjoxLCJyZXN1bWVJZCI6ImV4YW1wbGUifQ.c2lnbmF0dXJlLWZvci10ZXN0cw&x=1 "
+            "raw eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N"
+        )
+        self.assertNotIn("eyJ", text)
+        self.assertIn("?token=[REDACTED]&x=1", text)
 
     def test_launch_agent_is_configured_for_login_and_15_minute_ingestion(self):
         definition = recall._launch_agent_definition(self.root / "recall.db")

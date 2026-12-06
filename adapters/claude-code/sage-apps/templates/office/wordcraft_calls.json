@@ -1,0 +1,113 @@
+[
+ {
+  "name": "new_document",
+  "arguments": {
+   "template": "blank"
+  }
+ },
+ {
+  "name": "type_text",
+  "arguments": {
+   "text": "Quarterly Report"
+  }
+ },
+ {
+  "name": "execute",
+  "arguments": {
+   "command": "para.heading1"
+  }
+ },
+ {
+  "name": "execute",
+  "arguments": {
+   "command": "text.newParagraph"
+  }
+ },
+ {
+  "name": "execute",
+  "arguments": {
+   "command": "para.style",
+   "params": {
+    "style": "Normal"
+   }
+  }
+ },
+ {
+  "name": "type_text",
+  "arguments": {
+   "text": "This is the first paragraph. It explains the purpose of the test document.\nThis is the second paragraph. It follows the first one.",
+   "paragraphs": true
+  }
+ },
+ {
+  "name": "execute",
+  "arguments": {
+   "command": "text.newParagraph"
+  }
+ },
+ {
+  "name": "insert_table",
+  "arguments": {
+   "values": [
+    [
+     "Month",
+     "Cases",
+     "Closed"
+    ],
+    [
+     "January",
+     12,
+     10
+    ],
+    [
+     "February",
+     8,
+     7
+    ]
+   ],
+   "header": true
+  }
+ },
+ {
+  "name": "execute",
+  "arguments": {
+   "command": "caret.docEnd"
+  }
+ },
+ {
+  "name": "execute",
+  "arguments": {
+   "command": "para.bullets"
+  }
+ },
+ {
+  "name": "type_text",
+  "arguments": {
+   "text": "Alpha bullet\nBeta bullet\nGamma bullet",
+   "paragraphs": true
+  }
+ },
+ {
+  "name": "get_text",
+  "arguments": {}
+ },
+ {
+  "name": "save_document",
+  "arguments": {
+   "path": "{OUT}/<job>/report.docx"
+  }
+ },
+ {
+  "name": "save_document",
+  "arguments": {
+   "path": "{OUT}/<job>/report.pdf"
+  }
+ },
+ {
+  "name": "render_page",
+  "arguments": {
+   "page": 1,
+   "scale": 2
+  }
+ }
+]

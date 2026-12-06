@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Run a Rizin 0.9.1 tool from the user-folder copy (the official .pkg expects /usr/local).
+R="$HOME/.local/share/re-tools/rizin-0.9.1"
+export DYLD_LIBRARY_PATH="$R/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+exec "$R/bin/$(basename "$0")" "$@"

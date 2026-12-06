@@ -1,0 +1,6 @@
+{"id":"sequence.open","params":{"item":7}}
+{"id":"graphics.set","params":{"clip":19,"layer":0,"props":{"font_style":"Bold","fill_color":"#ffffff","stroke":true,"stroke_width":4}}}
+{"id":"graphics.alignFrame.hcenter","params":{"clip":19,"layers":[0]}}
+{"id":"graphics.set","params":{"clip":21,"layer":0,"props":{"font_style":"Bold","fill_color":"#ffffff","background":true}}}
+{"id":"graphics.list","params":{"clip":19}}
+{"id":"graphics.list","params":{"clip":21}}

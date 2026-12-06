@@ -17,19 +17,28 @@ chat model and may be processed under that model provider's privacy terms.
 - Local Copilot SDK/agent-host sessions in
   `~/.copilot/session-state/*/events.jsonl`. The importer keeps user and
   assistant text grouped by turn and excludes tool event payloads.
+- Claude Code sessions in `~/.claude/projects/*/*.jsonl` (or
+  `$CLAUDE_CONFIG_DIR/projects`). Only main-chain user prompts and assistant
+  text are kept: thinking, tool calls, tool results, subagent files, and host
+  wrapper messages (slash commands, task notifications) are skipped. Projects
+  whose folder is under `/tmp`, `/private/tmp`, or `/var/folders` are skipped.
+  Each session also gets one **checkpoint** record: workspace, git branch,
+  times, last request, last assistant report, files changed with Edit/Write,
+  and the first request. No model writes the checkpoint; it is extracted text.
 - `memory/episodic/*.json` in the current workspace, the default memory folder,
   and local workspace folders discoverable from VS Code workspace metadata.
 - Notes added with `recall.py add` or the MCP `recall_pin` tool.
 
 The default discovery does not include custom `--user-data-dir` locations,
-remote VS Code servers, Claude Code history, or arbitrary chat providers.
+remote VS Code servers, or arbitrary chat providers.
 Other host-managed session formats may also be absent. Supply explicit
 `--transcript-dir` roots for supported JSON/JSONL exports. The parser handles
 Copilot `requests` turn arrays, role-based `messages` arrays, and local agent
 `events.jsonl` user/assistant events; unsupported JSON shapes are skipped
 rather than indexed as opaque text.
-Common bearer tokens, API-key assignments, GitHub tokens, and AWS access-key
-IDs are redacted before storage. Review indexed content before relying on it.
+Common bearer tokens, API-key assignments, GitHub tokens, AWS access-key
+IDs, JWT-shaped tokens, and `token=`/`sig=`/`key=` URL parameters are redacted
+before storage. Review indexed content before relying on it.
 
 ## CLI
 
@@ -38,13 +47,14 @@ python3 /absolute/path/to/sage-agent/recall.py status
 python3 /absolute/path/to/sage-agent/recall.py ingest
 python3 /absolute/path/to/sage-agent/recall.py search "what did we decide about recall"
 python3 /absolute/path/to/sage-agent/recall.py search --fresh "earlier design work"
+python3 /absolute/path/to/sage-agent/recall.py checkpoint --fresh --workspace sage-agent
 python3 /absolute/path/to/sage-agent/recall.py add --title "Project decision" --text "Use local SQLite."
 python3 /absolute/path/to/sage-agent/recall.py forget 12
 ```
 
 `ingest` indexes changed source files. `search --fresh` rescans the sources
 before querying; use `--transcript-dir`, `--session-state-dir`, and
-`--episodic-dir` to add explicit roots. Search combines SQLite FTS5 keyword results with cosine similarity over
+`--episodic-dir`, and `--claude-projects-dir` to add explicit roots. Search combines SQLite FTS5 keyword results with cosine similarity over
 deterministic, locally hashed word, bigram, and character features. These
 feature vectors improve lexical and spelling-variant recall; they are not
 learned semantic embeddings.
@@ -96,6 +106,10 @@ local database. Available tools:
 
 - `recall_search`: query shared memories; pass `fresh: true` to ingest before
   searching.
+- `recall_checkpoint`: return the newest Claude Code session checkpoints
+  ("where did we leave off"), optionally for one workspace folder name. It
+  ingests changed files first unless `fresh: false`. The newest checkpoint can
+  be the current session.
 - `recall_pin`: explicitly save a user-requested note.
 - `recall_status`: show local index counts.
 - `recall_forget`: delete one memory by its returned database ID.
